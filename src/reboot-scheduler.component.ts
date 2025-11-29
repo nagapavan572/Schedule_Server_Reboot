@@ -7,16 +7,20 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <label class="field-label">Schedule time</label>
-    <input
-      class="field-input"
-      type="datetime-local"
-      [ngModel]="scheduledAt"
-      (ngModelChange)="scheduledAtChange.emit($event)"
-    />
+  <div class="field">
+  <label class="field-label">Schedule time  </label>
+  <input
+    class="field-input"
+    type="datetime-local"
+    [min]="minDateTime"
+    [ngModel]="scheduledAt"
+    (ngModelChange)="scheduledAtChange.emit($event)"
+  />
+</div>
   `,
 })
 export class RebootSchedulerComponent {
   @Input() scheduledAt = '';
+  @Input() minDateTime = '';
   @Output() scheduledAtChange = new EventEmitter<string>();
 }
